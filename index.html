@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habiba Essam | Portfolio</title>
+<meta name="description" content="Portfolio of Habiba Essam: AI student at Arab Open University. Machine learning, data and computer vision projects.">
+<style>
+  :root{
+    --ink:#111; --muted:#444; --green:#2f8a55; --green-soft:#8fd3a9; --card:rgba(255,255,255,.72);
+    --head:"Arial Black","Segoe UI Black","Helvetica Neue",Arial,sans-serif;
+    --body:"Segoe UI",Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+    background:#e9e9e9 url("images/paper.jpg") center top/cover fixed}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+  h2{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:28px}
+  h3{font-size:1.15rem;line-height:1.25}
+  section{padding:84px 0}
+
+  /* navigation */
+  nav{position:sticky;top:0;z-index:10;background:rgba(240,240,240,.88);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,.08)}
+  nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav a{white-space:nowrap;font-size:.82rem;text-decoration:none;padding:5px 12px;border-radius:99px}
+  nav a:hover{background:rgba(0,0,0,.06)}
+  nav a.on{background:var(--green-soft);font-weight:700}
+
+  /* hero */
+  .hero{min-height:82vh;display:flex;align-items:center}
+  .hero h1{font-size:clamp(3.6rem,15vw,10rem);letter-spacing:-.02em}
+  .hero .name{font-family:var(--head);font-size:clamp(1.2rem,3vw,1.8rem);margin:10px 0 0 clamp(8px,6vw,90px)}
+  .hero .tag{margin:18px 0 0 clamp(8px,6vw,90px);max-width:34em;color:var(--muted)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0 clamp(8px,6vw,90px)}
+  .btn{display:inline-block;padding:11px 22px;border-radius:99px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+  .btn.fill{background:var(--ink);color:#fff}
+  .btn:hover{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* layout helpers */
+  .two{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  .two.rev{grid-template-columns:.9fr 1.1fr}
+  .photo{border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.22);width:100%;object-fit:cover}
+  .card{background:var(--card);border-radius:16px;padding:26px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+
+  /* experience */
+  .exp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .exp .n{font-family:var(--head);font-size:4rem;color:var(--green);line-height:1}
+  ul{padding-left:1.1em;margin:.6em 0 0}
+  li{margin:.45em 0}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .proj{display:flex;flex-direction:column;overflow:hidden;padding:0}
+  .proj .img{height:250px;background:#ddd}
+  .proj .img.code{height:auto;min-height:250px;align-content:center}
+  .proj .img img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .proj .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .proj .num{font-family:var(--head);color:var(--green);font-size:1.6rem;line-height:1}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0}
+  .stat b{display:block;font-family:var(--head);font-size:1.25rem;color:var(--green);line-height:1.1}
+  .stat span{font-size:.8rem;color:var(--muted);line-height:1.25;display:block;margin-top:4px}
+  .tools{font-size:.84rem;font-style:italic;color:var(--muted)}
+  .note{font-size:.84rem;background:rgba(143,211,169,.35);border-radius:10px;padding:8px 12px}
+  .link{margin-top:auto;font-weight:700;font-size:.92rem}
+  .link a{text-decoration:none;border-bottom:2px solid var(--green)}
+  .link a:hover{background:var(--green-soft)}
+  .proj.wide{grid-column:1/-1;flex-direction:row}
+  .proj.wide .img{height:auto;width:42%;flex:none}
+
+  /* lists */
+  .skills{columns:2;column-gap:36px}
+  .skills li{break-inside:avoid}
+  .vol{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .vols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .vols img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:1.05rem}
+  .contact dt{font-weight:700}
+  .contact dd{margin:0;word-break:break-word}
+  footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem}
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .fade.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  @media (max-width:860px){
+    .two,.two.rev,.exp,.projects,.vol{grid-template-columns:1fr}
+    .proj.wide{flex-direction:column}.proj.wide .img{width:100%;height:240px}
+    .skills{columns:1}.vols{grid-template-columns:1fr 1fr 1fr}
+    section{padding:60px 0}
+    .stats{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#home">Home</a><a href="#about">About me</a><a href="#education">Education</a><a href="#experience">Experience</a>
+  <a href="#projects">Projects</a><a href="#position">Job position</a><a href="#institution">Institution</a>
+  <a href="#skills">Technical skill</a><a href="#volunteer">Volunteer work</a><a href="#contact">Get in touch</a>
+</div></nav>
+
+<header id="home" class="hero"><div class="wrap">
+  <h1>Portfolio.</h1>
+  <p class="name">Habiba Essam</p>
+  <p class="tag">Artificial Intelligence student building machine learning, data and computer vision projects.</p>
+  <div class="btns"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</div></header>
+
+<section id="about"><div class="wrap two">
+  <div class="fade">
+    <h2>About Me</h2>
+    <p><b>I'am Habiba Essam</b></p>
+    <p>I am a motivated student with a strong interest in technology and artificial intelligence. I enjoy creating creative digital projects, especially those that connect technology with real-life topics like sports and mental health.</p>
+    <p>I am always eager to learn new skills, improve myself, and build meaningful projects that reflect both creativity and knowledge.</p>
+  </div>
+  <img class="photo fade" src="images/habiba.jpg" alt="Portrait of Habiba Essam" width="768" height="1024">
+</div></section>
+
+<section id="education"><div class="wrap two rev">
+  <img class="photo fade" src="images/campus.jpg" alt="Arab Open University campus building" width="1200" height="675">
+  <div class="fade">
+    <h2>Education</h2>
+    <p><b>Arab Open University,</b><br>Bachelor of Artificial Intelligence<br>Arab Open University (AOU)<br>Expected Graduation: 2027</p>
+    <p><b>Relevant Coursework:</b> Machine Learning, Data Structures, Database Systems, Programming, and Artificial Intelligence Applications.</p>
+    <p><b>Academic Focus:</b> Developing intelligent systems, data analysis, and innovative technology solutions.</p>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2 class="fade">Experience</h2>
+  <div class="exp">
+    <div class="card fade"><div class="n">1</div><h3>AI &amp; Data Science Projects</h3><ul>
+      <li>Developed a Computer Vision project using Python, focusing on image processing and model implementation.</li>
+      <li>Built several mini projects applying Object-Oriented Programming (OOP) concepts in Python to design clean, structured, and reusable code.</li></ul></div>
+    <div class="card fade"><div class="n">2</div><h3>Data &amp; Machine Learning</h3><ul>
+      <li>Performed data analysis and data visualization using Python libraries such as Matplotlib and Pandas to extract insights and present results clearly.</li>
+      <li>Designed and trained a basic Machine Learning model, including data preprocessing, model building, and performance evaluation.</li>
+      <li>Worked with databases and distributed systems concepts, including basic usage of Cassandra and Docker environments.</li>
+      <li>Practiced problem-solving and algorithm implementation through multiple small technical projects.</li></ul></div>
+    <div class="card fade"><div class="n">3</div><h3>Training &amp; Practical Programs</h3><ul>
+      <li>Completed EBSM Training, where I developed communication and teamwork skills in addition to technical exposure.</li>
+      <li>Participated in a 4-day Mint Ambassador Training, gaining experience in leadership, presentation skills, and community engagement.</li>
+      <li>Developed a small chatbot during a Summer 2024 training program, applying basic AI concepts and logical flow design.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2 class="fade">Projects</h2>
+  <div class="projects">
+
+    <article class="card proj wide fade">
+      <div class="body" style="flex:1">
+        <span class="num">1</span>
+        <h3>AmperEC: Smart Home Energy Analytics Platform</h3>
+        <p class="muted small">Graduation project, Arab Open University, 2026</p>
+        <div class="stats">
+          <div class="stat"><b>2,075,259 to 33,437</b><span>one-minute readings cleaned into hourly records, with 17 data-quality checks</span></div>
+          <div class="stat"><b>39.5% lower error</b><span>XGBoost forecast RMSE 0.480 kWh vs 0.794 kWh for the "same hour yesterday" method</span></div>
+          <div class="stat"><b>No false flags</b><span>anomaly detection found the injected test spikes without flagging normal hours</span></div>
+        </div>
+        <ul>
+          <li>Automated Python (Pandas) data pipeline on GitHub Actions, hourly forecasting model (XGBoost) and anomaly detection.</li>
+          <li>Website (Streamlit) with forecasts, live monitoring and an AI meter assistant, plus an installable phone app.</li>
+          <li>User accounts and data access with Supabase.</li>
+          <li>ESP32-S3 prototype that shows power-saving switching on a simulated load (LEDs) and reports its state to the cloud.</li>
+        </ul>
+        <p class="tools">Python, Pandas, XGBoost, Scikit-learn, GitHub Actions, Supabase, Streamlit, ESP32-S3</p>
+        <p class="link"><a href="https://github.com/7abibaessam14-source/habiba-essam">View on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="card proj fade">
+      <div class="img"><img src="images/churn-dashboard.jpg" alt="Churn dashboard showing a churn probability and a SHAP bar chart" loading="lazy"></div>
+      <div class="body">
+        <span class="num">2</span>
+        <h3>Customer Churn Prediction with a Dashboard</h3>
+        <p>Public IBM Telco dataset (7,043 customers, 26.5% churned). Compared Logistic Regression, Random Forest and XGBoost with 5-fold cross-validation on the training data only. The chosen XGBoost model reached <b>ROC-AUC 0.84</b> on unseen data; a plain logistic regression scored almost the same.</p>
+        <ul><li>SHAP shows the main drivers: month-to-month contract, short tenure, high monthly charges.</li>
+            <li>Streamlit dashboard: enter a customer, see the probability and why. 9 automated tests.</li></ul>
+        <p class="tools">Python, Pandas, Scikit-learn, XGBoost, SHAP, Streamlit</p>
+        <p class="link"><a href="https://github.com/7abibaessam14-source/churn-prediction">View on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="card proj fade">
+      <div class="img code" style="display:grid;place-items:center;background:#1c1f24;color:#8fd3a9;font-family:Consolas,monospace;padding:22px;font-size:.95rem;line-height:1.5;text-align:left">
+<pre style="margin:0;white-space:pre-wrap">POST /predict
+{ "tenure": 1,
+  "Contract": "Month-to-month",
+  ... }
+
+200 OK
+{ "churn_probability": 0.9455,
+  "risk": "high" }
+
+Contract: "Weekly"  -&gt;  422
+(real output of the test customer)</pre></div>
+      <div class="body">
+        <span class="num">3</span>
+        <h3>Churn Prediction REST API</h3>
+        <p>FastAPI service that serves the churn model: returns a churn probability and a risk level (low, medium, high). Pydantic validation rejects invalid requests with HTTP 422.</p>
+        <ul><li>5 automated tests and a Dockerfile with pinned dependencies.</li></ul>
+        <p class="note">Honest note: the Docker image has not been built yet.</p>
+        <p class="tools">Python, FastAPI, Pydantic, Docker, pytest</p>
+        <p class="link"><a href="https://github.com/7abibaessam14-source/churn-prediction-api">View on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="card proj fade">
+      <div class="img code" style="display:grid;place-items:center;background:#1c1f24;color:#e8e8e8;font-family:Consolas,monospace;padding:22px;font-size:.92rem;line-height:1.5">
+<pre style="margin:0;white-space:pre-wrap">Q: How do I run the tests?
+
+[1] churn_api.md
+    (chunk 1, score 0.142)
+[2] churn_prediction.md
+    (chunk 2, score 0.093)
+[3] churn_api.md
+    (chunk 2, score 0.070)
+
+<span style="color:#8fd3a9">real output of the retrieval step</span></pre></div>
+      <div class="body">
+        <span class="num">4</span>
+        <h3>Document Q&amp;A Chatbot (RAG)</h3>
+        <p>Reads .txt, .md and .pdf files, cuts them into overlapping chunks and finds the best passages with TF-IDF search. The LLM is told to answer only from those passages and to cite them.</p>
+        <ul><li>Retrieval test: the right passage was in the top 3 for 10 of 10 hand-written questions. 8 automated tests.</li></ul>
+        <p class="note">Honest note: the live call to the LLM was not run yet (needs my own API key). The box shows the retrieval step, which does run without a key.</p>
+        <p class="tools">Python, Scikit-learn (TF-IDF), Groq API, pypdf</p>
+        <p class="link"><a href="https://github.com/7abibaessam14-source/document-qa-chatbot">View on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="card proj fade">
+      <div class="img"><img src="images/bus.jpg" alt="Street photo with a bus and people, each marked with a labeled box" loading="lazy"></div>
+      <div class="body">
+        <span class="num">5</span>
+        <h3>Object Detection with YOLOv8</h3>
+        <p>Built around the <b>pretrained</b> YOLOv8n model (I did not train it): confidence threshold, input validation, counting per class and annotated output images. On the sample photo it finds the bus and 3 people with confidence 0.82 to 0.87.</p>
+        <ul><li>Measured on the public COCO128 set: precision 0.64, recall 0.54, mAP@0.5 0.61. These are optimistic because the model was trained on COCO.</li>
+            <li>6 automated tests.</li></ul>
+        <p class="tools">Python, Ultralytics YOLOv8, OpenCV, pytest</p>
+        <p class="link"><a href="https://github.com/7abibaessam14-source/object-detection-yolov8">View on GitHub</a></p>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="position"><div class="wrap two rev">
+  <img class="photo fade" src="images/job.jpg" alt="A job description form, glasses and a phone showing job offers" loading="lazy" width="1000" height="666">
+  <div class="fade">
+    <h2>Job<br>Position</h2>
+    <p style="font-family:var(--head);font-size:1.25rem;line-height:1.35">Aspiring AI Engineer | Junior Data Analyst | HR Specialist</p>
+  </div>
+</div></section>
+
+<section id="institution"><div class="wrap">
+  <img class="photo fade" src="images/institution.jpg" alt="A historic brick building" loading="lazy" width="1400" height="933" style="max-height:420px">
+  <div class="two" style="margin-top:34px">
+    <h2 class="fade" style="margin:0">Institution</h2>
+    <ul class="fade" style="list-style:none;padding:0;margin:0"><li>National Telecommunication Institute (NTI), New Administrative Capital</li><li>OnCall Multinational Company</li><li>Arab Open University</li></ul>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap two">
+  <div class="fade">
+    <h2>Technical<br>Skill</h2>
+    <ul class="skills">
+      <li>Artificial Intelligence Fundamentals</li><li>Machine Learning Basics</li><li>Deep Learning Concepts</li>
+      <li>Data Analysis &amp; Data Visualization</li><li>Python Advanced</li><li>Power BI (Reports &amp; Dashboards)</li>
+      <li>AI Tools (ChatGPT, Gemini, Copilot)</li><li>Data Handling &amp; Preprocessing</li><li>Basic SQL</li>
+      <li>Microsoft Excel (Data Analysis)</li><li>Automation &amp; Productivity Tools</li><li>Problem Solving &amp; Analytical Thinking</li>
+    </ul>
+  </div>
+  <img class="photo fade" src="images/skills.jpg" alt="Two people looking at code on a laptop" loading="lazy" width="1000" height="668">
+</div></section>
+
+<section id="volunteer"><div class="wrap">
+  <h2 class="fade">Volunteer Work</h2>
+  <div class="vol">
+    <div class="card fade"><h3>HR, Ms Club, Arab Open University (AOU)</h3><p class="small">Coordinated recruitment, managed member engagement, and organized club events.</p>
+      <h3 style="margin-top:16px">HR, Eye Club</h3><p class="small">Assisted in team management, onboarding new members, and supporting club initiatives.</p></div>
+    <div class="card fade"><h3>HR Vice Head, Dev.E3 Club</h3><p class="small">Led HR activities, supported event planning, and facilitated collaboration among members.</p>
+      <h3 style="margin-top:16px">HR Leader, Huawei Campus Program</h3><p class="small">Managed student participation, coordinated HR tasks, and contributed to program success.</p></div>
+    <div class="card fade"><h3>Member, Student Union</h3><p class="small">Participated in decision-making, event organization, and student representation.</p>
+      <h3 style="margin-top:16px">Professional handball player at Helioldo</h3></div>
+  </div>
+  <div class="vols fade">
+    <img src="images/vol1.jpg" alt="Illustration of a basketball game" loading="lazy">
+    <img src="images/vol2.jpg" alt="Volunteers in blue T-shirts outdoors" loading="lazy">
+    <img src="images/vol3.jpg" alt="A volunteer T-shirt and a clock" loading="lazy">
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+  <div class="fade"><h2>Get in<br>touch</h2></div>
+  <div class="contact card fade"><dl>
+    <dt>Email</dt><dd><a href="mailto:7abiba.essam14@gmail.com">7abiba.essam14@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/habiba-essam-">linkedin.com/in/habiba-essam-</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/7abibaessam14-source">github.com/7abibaessam14-source</a></dd>
+    <dt>Phone</dt><dd><a href="tel:01002074684">01002074684</a></dd>
+  </dl></div>
+</div></section>
+
+<footer>Habiba Essam &middot; Arab Open University &middot; 2026</footer>
+
+<script>
+  // reveal on scroll + highlight the current section in the menu
+  const links=[...document.querySelectorAll('nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>s&&so.observe(s));
+</script>
+</body>
+</html>
